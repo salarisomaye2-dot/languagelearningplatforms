@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prose Peaks - Master English Through the Classics</title>
+  <meta name="description" content="Prose Peaks is an immersive education technology platform designed for English language learning through classic literature, virtual book clubs, and historic interactive storytelling.">
+  <link rel="icon" href="favicon.ico">
+  <style>
+    :root {
+      --primary-color: #30BCCE;
+      --primary-light-color: #8AD0DA;
+      --primary-dark-color: #218390;
+      --secondary-color: #4973B5;
+      --accent-color: #D35545;
+      --text-color: #333;
+      --background-color: #FFFFFF;
+      --card-background: rgba(255, 255, 255, 0.1);
+      --card-border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Base Styles */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      background-color: var(--background-color);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.75rem; }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 3.5rem; }
+      h2 { font-size: 2.75rem; }
+      h3 { font-size: 2.25rem; }
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--primary-dark-color);
+      text-decoration: underline;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    section {
+      padding: 5rem 5%;
+      margin: 0 auto;
+    }
+
+    /* Typography Styling */
+    .editorial-heading {
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .editorial-subheading {
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      border: 2px solid var(--primary-color);
+      background-color: transparent;
+      color: var(--primary-color);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-color);
+      color: #FFFFFF;
+      transform: translateY(-4px);
+    }
+
+    /* Card Styling (Glassmorphism) */
+    .card {
+      background: var(--card-background);
+      backdrop-filter: blur(10px);
+      border: var(--card-border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 48px 0 rgba(31, 38, 135, 0.25);
+    }
+
+    .card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark-color);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      flex-grow: 1;
+    }
+
+    /* Icon Container */
+    .icon-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background-color: rgba(48, 188, 206, 0.1);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-container svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary-color);
+    }
+
+    /* Navigation */
+    #navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    #navigation .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-dark-color);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    #navigation .nav-links {
+      display: none; /* Hidden on mobile */
+    }
+
+    #navigation .nav-links a {
+      margin-left: 2rem;
+      color: var(--text-color);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    #navigation .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      display: block;
+      margin-top: 5px;
+      right: 0;
+      background: var(--primary-color);
+      transition: width 0.3s ease;
+    }
+
+    #navigation .nav-links a:hover::after {
+      width: 100%;
+      left: 0;
+      background: var(--primary-color);
+    }
+
+    #navigation .menu-toggle {
+      display: block; /* Shown on mobile */
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--primary-color);
+      padding: 0;
+    }
+
+    @media (min-width: 768px) {
+      #navigation .nav-links {
+        display: flex; /* Shown on desktop */
+      }
+      #navigation .menu-toggle {
+        display: none; /* Hidden on desktop */
+      }
+    }
+
+    /* Hero Section */
+    #hero {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      padding: 5rem 5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2rem;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        transform: rotate(30deg);
+        z-index: 1;
+    }
+    #hero::after {
+        content: '';
+        position: absolute;
+        bottom: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at 90% 80%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 70%);
+        transform: rotate(30deg);
+        z-index: 1;
+    }
+
+    #hero img {
+      width: 100%;
+      height: auto;
+      max-width: 640px;
+      border-radius: 8px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+    
+    #hero .text-column, #hero .image-column {
+      width: 100%;
+      z-index: 2;
+    }
+
+    #hero .text-column h1 {
+      font-size: 2.8rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    #hero .text-column p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    #hero .btn {
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    #hero .btn:hover {
+      background-color: #FFFFFF;
+      color: var(--primary-color);
+    }
+
+    @media (min-width: 768px) {
+      #hero {
+        flex-direction: row;
+        text-align: left;
+        gap: 4rem;
+        padding: 8rem 5%;
+      }
+      #hero .text-column {
+        width: 50%;
+      }
+      #hero .image-column {
+        width: 50%;
+      }
+      #hero .text-column h1 {
+        font-size: 3.8rem;
+      }
+    }
+
+    /* Literature & Book Clubs Sections (grids) */
+    .grid-container {
+      display: grid;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    /* Literature section grid for mobile */
+    #literature .grid-container {
+      grid-template-columns: 1fr;
+    }
+    #literature .grid-container img {
+      height: 250px; /* Consistent height for images on mobile */
+    }
+
+    /* Book Clubs section grid for mobile */
+    #book-clubs .grid-container {
+      grid-template-columns: 1fr;
+    }
+    #book-clubs .grid-container img {
+      height: 250px; /* Consistent height for images on mobile */
+    }
+
+    @media (min-width: 768px) {
+      #literature .grid-container {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns for desktop */
+      }
+      #literature .grid-container > div:first-child { /* Wide item (2:1 ratio) */
+        grid-column: span 2;
+      }
+      #literature .grid-container img {
+        height: 384px; /* Default height for wide image */
+      }
+      #literature .grid-container > div:nth-child(2) img {
+        height: 384px; /* Narrow item image height */
+      }
+
+      #book-clubs .grid-container {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns for desktop */
+      }
+      #book-clubs .grid-container > div:first-child { /* Narrow item (1:2 ratio) */
+        grid-column: span 1;
+      }
+      #book-clubs .grid-container > div:nth-child(2) { /* Wide item (1:2 ratio) */
+        grid-column: span 2;
+      }
+      #book-clubs .grid-container img {
+        height: 384px; /* Default height for narrow image */
+      }
+      #book-clubs .grid-container > div:nth-child(2) img {
+        height: 384px; /* Wide item image height */
+      }
+    }
+
+    /* Storytelling Section */
+    #storytelling {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    #storytelling img {
+      width: 100%;
+      max-width: 640px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    #storytelling .text-column {
+      width: 100%;
+    }
+
+    #storytelling .text-column ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 1.5rem;
+    }
+
+    #storytelling .text-column ul li {
+      margin-bottom: 0.75rem;
+      padding-left: 1.5rem;
+      position: relative;
+      font-size: 1.05rem;
+    }
+
+    #storytelling .text-column ul li::before {
+      content: '✔';
+      position: absolute;
+      left: 0;
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    @media (min-width: 768px) {
+      #storytelling {
+        flex-direction: row-reverse; /* image on the right */
+        text-align: left;
+      }
+      #storytelling .text-column {
+        width: 50%;
+      }
+      #storytelling .image-column {
+        width: 50%;
+      }
+    }
+
+    /* Testimonials Section */
+    #testimonials {
+      background-color: #F0F5F6;
+      text-align: center;
+      padding: 5rem 5%;
+    }
+
+    #testimonials .grid-container {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: 1fr;
+      margin-top: 3rem;
+    }
+
+    #testimonials .card {
+      background: rgba(255, 255, 255, 0.7); /* Slightly more opaque glassmorphism */
+      border: var(--card-border);
+      text-align: left;
+    }
+
+    #testimonials .card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 0.75rem;
+      border: 3px solid var(--primary-light-color);
+    }
+
+    #testimonials .author {
+      font-weight: 700;
+      color: var(--primary-dark-color);
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    #testimonials .role {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    #testimonials .quote {
+      font-style: italic;
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      #testimonials .grid-container {
+        grid-template-columns: 2fr 1fr; /* Asymmetric grid */
+      }
+      #testimonials .grid-container > div:nth-child(1) {
+        grid-column: span 2;
+      }
+      #testimonials .grid-container > div:nth-child(2),
+      #testimonials .grid-container > div:nth-child(3) {
+        grid-column: span 1;
+      }
+      /* This implies stacking on smaller screens and then two-column on wider screens.
+         For asymmetric layout, we'll need specific styling per grid item type if needed
+         but for masonry-like it adapts to content.
+         Let's ensure the large testimonial spans both columns on larger screens, and small ones sit below.
+      */
+      #testimonials .grid-container {
+        grid-template-columns: repeat(3, 1fr); /* 3 column grid for desktop */
+      }
+      #testimonials .grid-container > div:first-child { /* Large testimonial spans 2 columns */
+        grid-column: span 2;
+      }
+      #testimonials .grid-container > div:nth-child(2) { /* Second small testimonial */
+        grid-column: span 1;
+      }
+      #testimonials .grid-container > div:nth-child(3) { /* Third small testimonial */
+        grid-row: span 1; /* Adjust based on content flow */
+        grid-column: span 1;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-dark-color);
+      color: #FFFFFF;
+      padding: 5rem 5% 2rem 5%;
+    }
+
+    footer .footer-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    footer .brand-info h3 {
+      color: var(--primary-light-color);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    footer .brand-info p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    footer .contact-info {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    footer .contact-info p {
+      margin-bottom: 0.5rem;
+    }
+
+    footer .contact-info a {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    footer .contact-info a:hover {
+      color: var(--primary-light-color);
+      text-decoration: none;
+    }
+
+    footer .legal-links {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    footer .legal-links a {
+      color: #FFFFFF;
+      margin: 0 0.5rem;
+    }
+
+    footer .legal-links a:hover {
+      color: var(--primary-light-color);
+      text-decoration: underline;
+    }
+
+    footer .copyright {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    @media (min-width: 768px) {
+      footer .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+      footer .brand-info {
+        flex: 1;
+        padding-right: 2rem;
+      }
+      footer .contact-info-col {
+        flex: 1;
+        padding-left: 2rem;
+        border-left: 1px solid rgba(255,255,255,0.1);
+      }
+      footer .legal-links {
+        flex-direction: row;
+        justify-content: flex-start;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+      }
+      footer .copyright {
+        text-align: left;
+      }
+    }
+
+    /* Cookie Consent */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(33, 131, 144, 0.95);
+      color: #FFFFFF;
+      padding: 1rem 5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+      z-index: 2000;
+      font-size: 0.9rem;
+    }
+
+    .cookie-banner p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .cookie-banner button {
+      background-color: #FFFFFF;
+      color: var(--primary-dark-color);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .cookie-banner button:hover {
+      background-color: var(--primary-light-color);
+      color: #FFFFFF;
+    }
+
+    @media (min-width: 768px) {
+      .cookie-banner {
+        flex-direction: row;
+      }
+    }
+
+    /* Accessibility and Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .btn:hover, .card:hover, #hero .btn:hover, .cookie-banner button:hover,
+      #navigation .nav-links a::after, #navigation .nav-links a:hover::after {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <nav id="navigation">
+      <a href="#" class="brand">Prose Peaks</a>
+      <div class="nav-links" id="navbarNav">
+        <a href="#literature">Literature</a>
+        <a href="#book-clubs">Book Clubs</a>
+        <a href="#storytelling">Storytelling</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact" class="btn">Start Reading</a>
+      </div>
+      <button class="menu-toggle" aria-label="Toggle navigation" id="menuToggle">
+        <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+          <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <div id="hero">
+      <div class="text-column">
+        <h1>Learn English Through the Art of Classic Literature</h1>
+        <p>Welcome to Prose Peaks, where language acquisition meets literary mastery. Immerse yourself in the prose of legends and refine your English through curated virtual book clubs, interactive narratives, and iconic speech pronunciation practice.</p>
+        <a href="#literature" class="btn">Discover Our Curriculum</a>
+      </div>
+      <div class="image-column">
+        <img src="images/hero-reading-split.jpeg" alt="A student engaged in immersive reading at Prose Peaks" width="640" height="640">
+      </div>
+    </div>
+  </header>
+<main>
+<style>
+  #prosepeaks-privacy-policy {
+    padding-top: 7rem;
+  }
+</style>
+<section id="prosepeaks-privacy-policy">
+  <h2 style="font-size: 2.25rem; font-weight: 700; margin-bottom: 1.5rem; color: #1a202c;">Privacy Policy for ProsePeaks</h2>
+
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    This Privacy Policy describes how ProsePeaks ("we," "us," or "our site") collects, uses, and discloses information when you use our immersive language learning platform, offering services like interactive storytelling, virtual book clubs, personalized literary guides, and pronunciation practice.
+    Your privacy is paramount to us, and we are committed to protecting your personal data in compliance with relevant data protection laws, including the General Data Protection Regulation (GDPR).
+  </p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">1. Information We Collect</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    We collect several types of information from and about users of our site, including:
+  </p>
+  <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>Personal Data You Provide:</strong> This includes information you provide when you register for an account, participate in virtual book clubs, submit storytelling exercises, or communicate with us. This may include your name, email address, password, and any other information you choose to provide in your profile or through your interactions with our services.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>Usage Data:</strong> We automatically collect information about your access to and use of our site. This includes details of your visits, traffic data, location data, logs, the resources that you access and use on the site, your interactions with educational content (e.g., progress in literary guides, performance in pronunciation exercises), and information about your device and internet connection, including your IP address, operating system, and browser type.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>Communication Data:</strong> Records of correspondence if you contact us, including emails and other communications.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>Cookies and Tracking Technologies:</strong> We use cookies and similar tracking technologies to track activity on our site and hold certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.
+    </li>
+  </ul>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">2. How We Use Your Information</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    We use the information we collect for various purposes, including:
+  </p>
+  <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>To Provide and Maintain Our Services:</strong> Operating our online platform, delivering immersive language lessons, facilitating interactive storytelling, managing virtual book clubs, and providing personalized literary guides and pronunciation practice.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>To Personalize User Experience:</strong> Tailoring content, recommendations, and literary guides based on your learning progress and interests.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>For Communication:</strong> Sending you updates, notifications, support messages, and other communications related to your use of our services.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>For Analytics and Improvement:</strong> Understanding how users interact with our site to improve functionality, content, and user experience, and to develop new features.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>For Security:</strong> Detecting, preventing, and addressing technical issues, fraud, or abuse.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>To Comply with Legal Obligations:</strong> Fulfilling our legal and regulatory requirements.
+    </li>
+  </ul>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">3. Legal Basis for Processing Personal Data Under GDPR</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    We process your personal data based on the following legal grounds:
+  </p>
+  <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>Consent:</strong> Where you have given explicit consent for specific processing purposes (e.g., for certain marketing communications). You have the right to withdraw your consent at any time.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>Contractual Necessity:</strong> Where processing is necessary for the performance of a contract with you (e.g., providing access to our language learning services).
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>Legal Obligation:</strong> Where processing is necessary to comply with a legal obligation to which we are subject.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>Legitimate Interests:</strong> Where processing is necessary for our legitimate interests or those of a third party, provided that your fundamental rights and freedoms do not override those interests (e.g., improving our services, ensuring security).
+    </li>
+  </ul>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">4. Disclosure of Your Information</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    We may disclose aggregated information about our users, and information that does not identify any individual, without restriction. We may disclose personal information that we collect or you provide:
+  </p>
+  <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>To Service Providers:</strong> To contractors, service providers, and other third parties we use to support our business (e.g., hosting providers, analytics services) who are bound by contractual obligations to keep personal information confidential and use it only for the purposes for which we disclose it to them.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>For Legal Reasons:</strong> To comply with any court order, law, or legal process, including responding to any government or regulatory request.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>To Protect Our Rights:</strong> To enforce or apply our terms of use and other agreements, including for billing and collection purposes.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>In Case of Business Transfer:</strong> In the event of a merger, acquisition, divestiture, restructuring, reorganization, dissolution, or other sale or transfer of some or all of ProsePeaks's assets.
+    </li>
+  </ul>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">5. Data Security</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    We have implemented measures designed to secure your personal information from accidental loss and from unauthorized access, use, alteration, and disclosure. All information you provide to us is stored on secure servers behind firewalls.
+    The safety and security of your information also depend on you. Where we have given you (or where you have chosen) a password for access to certain parts of our site, you are responsible for keeping this password confidential. We ask you not to share your password with anyone.
+  </p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">6. Data Retention</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    We retain personal data for as long as necessary to fulfill the purposes for which we collected it, including for the purposes of satisfying any legal, accounting, or reporting requirements. To determine the appropriate retention period for personal data, we consider the amount, nature, and sensitivity of the personal data, the potential risk of harm from unauthorized use or disclosure of your personal data, the purposes for which we process your personal data and whether we can achieve those purposes through other means, and the applicable legal requirements.
+  </p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">7. Your Data Protection Rights Under GDPR</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    If you are a resident of the European Economic Area (EEA), you have certain data protection rights. We aim to take reasonable steps to allow you to correct, amend, delete, or limit the use of your Personal Data.
+  </p>
+  <ul style="list-style: disc; padding-left: 1.5rem; margin-bottom: 1.5rem;">
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>The Right to Access:</strong> You have the right to request copies of your personal data.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>The Right to Rectification:</strong> You have the right to request that we correct any information you believe is inaccurate or complete information you believe is incomplete.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>The Right to Erasure:</strong> You have the right to request that we erase your personal data, under certain conditions.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>The Right to Restrict Processing:</strong> You have the right to request that we restrict the processing of your personal data, under certain conditions.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>The Right to Object to Processing:</strong> You have the right to object to our processing of your personal data, under certain conditions.
+    </li>
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.75rem; color: #4a5568;">
+      <strong>The Right to Data Portability:</strong> You have the right to request that we transfer the data that we have collected to another organization, or directly to you, under certain conditions.
+    </li>
+  </ul>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    If you make a request, we have one month to respond to you. To exercise any of these rights, please contact us using the contact details provided below.
+  </p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">8. Children's Privacy</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    Our site is not intended for use by children under the age of 13. We do not knowingly collect personally identifiable information from anyone under the age of 13. If you are a parent or guardian and you are aware that your child has provided us with Personal Data, please contact us. If we become aware that we have collected Personal Data from children without verification of parental consent, we take steps to remove that information from our servers.
+  </p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">9. Changes to This Privacy Policy</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
+  </p>
+
+  <h3 style="font-size: 1.75rem; font-weight: 600; margin-top: 2rem; margin-bottom: 1rem; color: #2d3748;">10. Contact Us</h3>
+  <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 1rem; color: #4a5568;">
+    If you have any questions about this Privacy Policy, please contact us:
+  </p>
+  <ul style="list-style: none; padding-left: 0; margin-bottom: 1.5rem;">
+    <li style="font-size: 1rem; line-height: 1.6; margin-bottom: 0.5rem; color: #4a5568;">
+      By Mail: ProsePeaks, 213 Osborn Street, New York, New York, 11212, USA
+    </li>
+  </ul>
+</section>
+</main>
+<footer id="contact">
+    <div class="container footer-content">
+      <div class="brand-info">
+        <h3>Prose Peaks</h3>
+        <p>Our mission: To provide an engaging and effective platform for immersive language learning, inspired by the enduring power of classic literature and innovative educational technology.</p>
+      </div>
+      <div class="contact-info-col">
+        <div class="contact-info">
+          <p><strong>Headquarters:</strong> 213 Osborn Street, New York, NY 11212, USA</p>
+          <p><strong>Phone:</strong> <a href="tel:+12742408267">+1 (274) 240-8267</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@DOMAIN_NAME_REPLACE">info@DOMAIN_NAME_REPLACE</a></p>
+        </div>
+        <div class="legal-links">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./tos.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="container copyright">
+      <p>&copy; 2024 Prose Peaks. All rights reserved. Immersive language learning engineered for the curious mind.</p>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookieBanner">
+    <p>This website uses cookies to ensure you get the best experience on our site. By continuing to use our services, you consent to our use of cookies. For more details, please see our <a href="./privacy.html" style="color:white; text-decoration: underline;">Privacy Policy</a>.</p>
+    <button id="acceptCookies">Accept</button>
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      const navLinks = document.getElementById('navbarNav');
+      if (navLinks.style.display === 'flex') {
+        navLinks.style.display = 'none';
+      } else {
+        navLinks.style.display = 'flex';
+        navLinks.style.flexDirection = 'column';
+        navLinks.style.position = 'absolute';
+        navLinks.style.top = '100%';
+        navLinks.style.left = '0';
+        navLinks.style.width = '100%';
+        navLinks.style.backgroundColor = '#FFFFFF';
+        navLinks.style.padding = '1rem 0';
+        navLinks.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+      }
+    });
+
+    // Close mobile nav when a link is clicked
+    document.querySelectorAll('#navbarNav a').forEach(item => {
+      item.addEventListener('click', () => {
+        const navLinks = document.getElementById('navbarNav');
+        if (navLinks.style.display === 'flex') {
+          navLinks.style.display = 'none';
+        }
+      });
+    });
+
+    // Handle initial state and resize for navigation
+    function handleNavResize() {
+      const navLinks = document.getElementById('navbarNav');
+      if (window.innerWidth >= 768) {
+        navLinks.style.display = 'flex';
+        navLinks.style.flexDirection = 'row';
+        navLinks.style.position = 'static';
+        navLinks.style.boxShadow = 'none';
+      } else {
+        navLinks.style.display = 'none';
+      }
+    }
+
+    window.addEventListener('resize', handleNavResize);
+    handleNavResize(); // Call on initial load
+
+
+    // Cookie Consent
+    const cookieBanner = document.getElementById('cookieBanner');
+    const acceptCookiesBtn = document.getElementById('acceptCookies');
+    const cookieName = 'consent_Prose Peaks_cookies'; // Unique cookie name prefix
+
+    function setCookie(name, value, days) {
+      let expires = "";
+      if (days) {
+        let date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        expires = "; expires=" + date.toUTCString();
+      }
+      document.cookie = name + "=" + (value || "") + expires + "; path=/; secure; samesite=Lax";
+    }
+
+    function getCookie(name) {
+      let nameEQ = name + "=";
+      let ca = document.cookie.split(';');
+      for (let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+      }
+      return null;
+    }
+
+    function checkCookieConsent() {
+      if (!getCookie(cookieName)) {
+        cookieBanner.style.display = 'flex';
+      } else {
+        cookieBanner.style.display = 'none';
+      }
+    }
+
+    acceptCookiesBtn.addEventListener('click', () => {
+      setCookie(cookieName, 'true', 365); // Consent for 1 year
+      cookieBanner.style.display = 'none';
+    });
+
+    // Run on page load
+    window.addEventListener('load', checkCookieConsent);
+  </script>
+</body>
+</html>
